@@ -18,71 +18,46 @@ C:\Users\Salma Khaled\Dropbox\Compilers 2017-2018\[2017-2018] JASON_Compiler\JAS
 C:\Users\Salma Khaled\Dropbox\Compilers 2017-2018\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
 C:\Users\Salma Khaled\Dropbox\Compilers 2017-2018\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
 C:\Users\Salma Khaled\Dropbox\Compilers 2017-2018\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.Cache
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.csprojResolveAssemblyReference.cache
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.Cache
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\bin\Debug\JASON_Compiler.exe
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 4 - Scanning Part 2\[2017-2018] JASON_Compiler\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-C:\Users\Salma Khaled\Dropbox\Compilers 2018-2019\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csprojAssemblyReference.cache
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-E:\Faculty\Compilers\2019-2020\Labs\Lab 3 - Scanning Part 2\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csprojAssemblyReference.cache
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-G:\college\2021-2022\First Term\Compilers\Compliers\This Year\Labs\Lab 3\[2020-2021] JASON_Compiler_Template\[2020-2021] JASON_Compiler_Template\[2017-2018] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-D:\Downloads\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-D:\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\Rynix_Compiler.Form1.resources
-C:\OneDrive\Desktop\projects\compiler project\compiler project\For Students - JASON_Compiler_Template - For Students\[2025-2026] JASON_Compiler_Template\[2025-2026] JASON_Compiler_Template\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.resources
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+C:\Users\hp\Desktop\[2017-2018] JASON_Compiler\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.csprojAssemblyReference.cache
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+C:\Users\hp\Desktop\Parser-Template\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.csprojAssemblyReference.cache
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.Form1.resources
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.Form2.resources
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+G:\college\2021-2022\First Term\Compilers\Labs\Lab7-Last Version\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\Rynix_Compiler.Form1.resources
+D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.resources

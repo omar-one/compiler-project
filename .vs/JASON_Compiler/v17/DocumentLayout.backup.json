@@ -1,30 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\",
+  "WorkspaceRootPath": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|c:\\onedrive\\desktop\\projects\\compiler project\\compiler project\\for students - jason_compiler_template - for students\\[2025-2026] jason_compiler_template\\[2025-2026] jason_compiler_template\\jason_compiler\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|c:\\onedrive\\desktop\\projects\\compiler project\\compiler project\\jason_compiler\\parser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\parser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|c:\\onedrive\\desktop\\projects\\compiler project\\compiler project\\for students - jason_compiler_template - for students\\[2025-2026] jason_compiler_template\\[2025-2026] jason_compiler_template\\jason_compiler\\scanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\scanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\jason_compiler\\jason_compiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\jason_compiler\\jason_compiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\jason_compiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\jason_compiler\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|c:\\onedrive\\desktop\\projects\\compiler project\\compiler project\\for students - jason_compiler_template - for students\\[2025-2026] jason_compiler_template\\[2025-2026] jason_compiler_template\\jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\jason_compiler\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{317C883A-1AD2-4BF5-8033-D7C695787623}|JASON_Compiler\\JASON_Compiler.csproj|solutionrelative:jason_compiler\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -33,35 +29,9 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "DockedWidth": 1442,
+          "SelectedChildIndex": 5,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Form1.Designer.cs",
-              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Form1.Designer.cs",
-              "RelativeDocumentMoniker": "JASON_Compiler\\Form1.Designer.cs",
-              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Form1.Designer.cs",
-              "RelativeToolTip": "JASON_Compiler\\Form1.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-25T21:46:49.105Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Form1.cs",
-              "RelativeDocumentMoniker": "JASON_Compiler\\Form1.cs",
-              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Form1.cs",
-              "RelativeToolTip": "JASON_Compiler\\Form1.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAawBgAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-25T20:51:54.91Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
@@ -72,54 +42,76 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Scanner.cs",
-              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Scanner.cs",
-              "RelativeDocumentMoniker": "JASON_Compiler\\Scanner.cs",
-              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Scanner.cs",
-              "RelativeToolTip": "JASON_Compiler\\Scanner.cs",
-              "ViewState": "AgIAAH4BAAAAAAAAAAAmwIwBAAAAAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Form1.cs",
+              "RelativeDocumentMoniker": "JASON_Compiler\\Form1.cs",
+              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Form1.cs",
+              "RelativeToolTip": "JASON_Compiler\\Form1.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAYwFcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T18:25:44.871Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Program.cs",
-              "RelativeDocumentMoniker": "JASON_Compiler\\Program.cs",
-              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Program.cs",
-              "RelativeToolTip": "JASON_Compiler\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T18:13:41.788Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-24T13:17:03.47Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "JASON_Compiler.cs",
-              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\JASON_Compiler.cs",
-              "RelativeDocumentMoniker": "JASON_Compiler\\JASON_Compiler.cs",
-              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\JASON_Compiler.cs",
-              "RelativeToolTip": "JASON_Compiler\\JASON_Compiler.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAQwBkAAAAAAAAAAAAAAA==",
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "JASON_Compiler\\Form1.Designer.cs",
+              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Form1.Designer.cs",
+              "RelativeToolTip": "JASON_Compiler\\Form1.Designer.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwDIAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T18:02:18.419Z",
+              "WhenOpened": "2026-11-23T22:57:36.664Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Form1.cs",
+              "RelativeDocumentMoniker": "JASON_Compiler\\Form1.cs",
+              "ToolTip": "D:\\Downloads\\For Students - Parser-Template\\Parser-Template - Studs Versions\\JASON_Compiler\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T13:16:33.456Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Parser.cs",
+              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Parser.cs",
+              "RelativeDocumentMoniker": "JASON_Compiler\\Parser.cs",
+              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\Parser.cs",
+              "RelativeToolTip": "JASON_Compiler\\Parser.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAawFgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:20:19.054Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Form1.cs",
-              "RelativeDocumentMoniker": "JASON_Compiler\\Form1.cs",
-              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\For Students - JASON_Compiler_Template - For Students\\[2025-2026] JASON_Compiler_Template\\[2025-2026] JASON_Compiler_Template\\JASON_Compiler\\Form1.cs [Design]",
-              "RelativeToolTip": "JASON_Compiler\\Form1.cs [Design]",
+              "DocumentIndex": 1,
+              "Title": "JASON_Compiler.cs",
+              "DocumentMoniker": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\JASON_Compiler.cs",
+              "RelativeDocumentMoniker": "JASON_Compiler\\JASON_Compiler.cs",
+              "ToolTip": "C:\\OneDrive\\Desktop\\projects\\compiler project\\compiler project\\JASON_Compiler\\JASON_Compiler.cs",
+              "RelativeToolTip": "JASON_Compiler\\JASON_Compiler.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T18:01:47.268Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-11-21T15:15:46.305Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 256,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a80febb4-e7e0-4147-b476-21aaf2453969}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
             }
           ]
         }

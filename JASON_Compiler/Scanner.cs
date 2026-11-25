@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Rynix_Compiler;
 
 public enum Token_Class
 {
@@ -192,6 +193,31 @@ namespace Rynix_Compiler
                     FindTokenClass(CurrentLexeme);
                     i = j - 1;
                 }
+                // negative number: Int (-25) or Float (-15.75)
+                else if (CurrentChar == '-' && i + 1 < n && IsDigitChar(SourceCode[i + 1]) &&
+                         IsNegativeNumberPosition())
+                {
+                    j = i + 1;
+                    while (j < n)
+                    {
+                        char c = SourceCode[j];
+                        if (IsLetterChar(c) || IsDigitChar(c) || c == '_')
+                        {
+                            // letters are consumed too, so "-1user" is reported as one bad lexeme
+                            CurrentLexeme += c;
+                            j++;
+                        }
+                        // a '.' belongs to the number only if a digit follows it
+                        else if (c == '.' && j + 1 < n && IsDigitChar(SourceCode[j + 1]))
+                        {
+                            CurrentLexeme += c;
+                            j++;
+                        }
+                        else break;
+                    }
+                    FindTokenClass(CurrentLexeme);
+                    i = j - 1;
+                }
                 // number: Int (25) or Float (15.75)
                 else if (IsDigitChar(CurrentChar))
                 {
@@ -359,12 +385,14 @@ namespace Rynix_Compiler
             {
                 string prefix = "Line " + CurrentLine + " - Lexical Error: ";
 
-                if (IsDigitChar(Lex[0]) && Lex.Any(c => IsLetterChar(c) || c == '_'))
+                if ((IsDigitChar(Lex[0]) || (Lex[0] == '-' && Lex.Length > 1 && IsDigitChar(Lex[1]))) &&
+                    Lex.Any(c => IsLetterChar(c) || c == '_'))
                 {
                     // starts with a digit and contains letters, like 1user
                     Errors.Error_List.Add(prefix + "invalid identifier '" + Lex + "' (an identifier cannot start with a digit)");
                 }
-                else if (IsDigitChar(Lex[0]))
+                else if (IsDigitChar(Lex[0]) ||
+                         (Lex[0] == '-' && Lex.Length > 1 && IsDigitChar(Lex[1])))
                 {
                     // like 2.3.3.4
                     Errors.Error_List.Add(prefix + "malformed number '" + Lex + "'");
@@ -383,16 +411,41 @@ namespace Rynix_Compiler
             return Regex.IsMatch(lex, @"^[A-Za-z_][A-Za-z0-9_]*$");
         }
 
+        bool IsNegativeNumberPosition()
+        {
+            if (Tokens.Count == 0)
+                return true;
+
+            Token previousToken = Tokens[Tokens.Count - 1];
+            if (previousToken.line != CurrentLine)
+                return true;
+
+            Token_Class previous = previousToken.token_type;
+
+            // A minus sign after a value is subtraction, not the start of a negative constant.
+            return previous != Token_Class.Identifier &&
+                   previous != Token_Class.IntConstant &&
+                   previous != Token_Class.FloatConstant &&
+                   previous != Token_Class.StringConstant &&
+                   previous != Token_Class.CharConstant &&
+                   previous != Token_Class.True &&
+                   previous != Token_Class.False &&
+                   previous != Token_Class.Null &&
+                   previous != Token_Class.RParenthesis &&
+                   previous != Token_Class.RBracket &&
+                   previous != Token_Class.RBrace;
+        }
+
         bool isIntConstant(string lex)
         {
-            // whole number, e.g. 20
-            return Regex.IsMatch(lex, @"^[0-9]+$");
+            // whole number, e.g. 20 or -20
+            return Regex.IsMatch(lex, @"^-?[0-9]+$");
         }
 
         bool isFloatConstant(string lex)
         {
-            // number with a fractional part, e.g. 15.75
-            return Regex.IsMatch(lex, @"^[0-9]+\.[0-9]+$");
+            // number with a fractional part, e.g. 15.75 or -15.75
+            return Regex.IsMatch(lex, @"^-?[0-9]+\.[0-9]+$");
         }
 
         bool isCharContent(string inner)
