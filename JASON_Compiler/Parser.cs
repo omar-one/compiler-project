@@ -615,15 +615,6 @@ namespace Rynix_Compiler
             }
             return args;
         }
-
-        public static string DumpTokens(List<Token> tokens)
-        {
-            StringBuilder sb = new StringBuilder();
-            foreach (Token t in tokens)
-                sb.AppendLine(t.line + "  " + t.token_type + "  " + t.lex);
-            return sb.ToString();
-        }
-
         int CurrentLine()
         {
             if (TokenStream == null || TokenStream.Count == 0) return 0;
@@ -670,8 +661,9 @@ namespace Rynix_Compiler
             while (i < TokenStream.Count)
             {
                 Token_Class t = TokenStream[i].token_type;
-                if (t == Token_Class.Dot)
-                {
+                if (t == Token_Class.Dot)   
+                {   // idf.p + 55   
+                    // id [5]  + 55
                     i += 2; // '.' and the identifier after it
                 }
                 else if (t == Token_Class.LBracket)

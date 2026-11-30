@@ -437,7 +437,7 @@ namespace Rynix_Compiler
         }
 
         bool isIntConstant(string lex)
-        {
+        {   
             // whole number, e.g. 20 or -20
             return Regex.IsMatch(lex, @"^-?[0-9]+$");
         }

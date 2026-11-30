@@ -61,3 +61,14 @@ D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JAS
 D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
 D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\Rynix_Compiler.Form1.resources
 D:\Downloads\For Students - Parser-Template\Parser-Template - Studs Versions\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.resources
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form1.resources
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.resources
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
