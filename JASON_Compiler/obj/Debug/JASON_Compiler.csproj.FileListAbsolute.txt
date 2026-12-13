@@ -72,3 +72,14 @@ C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\ob
 C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
 C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.exe
 C:\OneDrive\Desktop\projects\compiler project\compiler project\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
+D:\Programming\compiler-project\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+D:\Programming\compiler-project\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+D:\Programming\compiler-project\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form1.resources
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.resources
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache

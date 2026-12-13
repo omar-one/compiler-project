@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -61,18 +61,30 @@ namespace Rynix_Compiler
         {
             textBox2.Clear();
             dataGridView1.Rows.Clear();
+            dataGridView2.Rows.Clear();
             treeView1.Nodes.Clear();
-            string Code=textBox1.Text;
+            string Code = textBox1.Text;
             Rynix_Compiler.Start_Compiling(Code);
             PrintTokens();
             treeView1.Nodes.Add(Parser.PrintParseTree(Rynix_Compiler.treeroot));
             PrintErrors();
+            PrintSymbolTable();
         }
         void PrintTokens()
         {
             for (int i = 0; i < Rynix_Compiler.Rynix_Scanner.Tokens.Count; i++)
             {
                dataGridView1.Rows.Add(Rynix_Compiler.Rynix_Scanner.Tokens.ElementAt(i).lex, Rynix_Compiler.Rynix_Scanner.Tokens.ElementAt(i).token_type);
+            }
+        }
+        void PrintSymbolTable()
+        {
+            for (int i = 0; i < Rynix_Compiler.semantic.symbolTable.Symbols.Count; i++)
+            {
+                dataGridView2.Rows.Add(Rynix_Compiler.semantic.symbolTable.Symbols.ElementAt(i).Name,
+                                       Rynix_Compiler.semantic.symbolTable.Symbols.ElementAt(i).Type,
+                                       Rynix_Compiler.semantic.symbolTable.Symbols.ElementAt(i).Kind,
+                                       Rynix_Compiler.semantic.symbolTable.Symbols.ElementAt(i).Scope);
             }
         }
 
@@ -96,6 +108,7 @@ namespace Rynix_Compiler
             dataGridView1.Rows.Clear();
             treeView1.Nodes.Clear();
             Errors.Error_List.Clear();
+            dataGridView2.Rows.Clear();
         }
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)

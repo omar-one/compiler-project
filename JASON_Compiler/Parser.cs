@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,9 +12,19 @@ namespace Rynix_Compiler
         public List<Node> Children = new List<Node>();
 
         public string Name;
+        public string Lexeme;
+        public int Line;
+
         public Node(string N)
         {
             this.Name = N;
+        }
+
+        public Node(string N, string L, int line = 0)
+        {
+            this.Name = N;
+            this.Lexeme = L;
+            this.Line = line;
         }
     }
     public class Parser
@@ -693,8 +703,9 @@ namespace Rynix_Compiler
             {
                 if (ExpectedToken == TokenStream[InputPointer].token_type)
                 {
+                    Token tok = TokenStream[InputPointer];
                     InputPointer++;
-                    Node newNode = new Node(ExpectedToken.ToString());
+                    Node newNode = new Node(ExpectedToken.ToString(), tok.lex, tok.line);
 
                     return newNode;
 
