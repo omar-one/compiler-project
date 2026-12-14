@@ -83,3 +83,14 @@ D:\Programming\compiler-project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.re
 D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
 D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
 D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\bin\Debug\JASON_Compiler.exe.config
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\bin\Debug\JASON_Compiler.exe
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\bin\Debug\JASON_Compiler.pdb
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.AssemblyReference.cache
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form1.resources
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\Rynix_Compiler.Form2.resources
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.Properties.Resources.resources
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.GenerateResource.cache
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.csproj.CoreCompileInputs.cache
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.exe
+E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 Studs\Project\projectFiles\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.pdb
