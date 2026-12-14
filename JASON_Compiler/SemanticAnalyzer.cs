@@ -8,14 +8,11 @@ namespace Rynix_Compiler
 {
 public class Symbol
 {
-    // Fields displayed in Form1's Symbol Table grid
     public string Name;
-    public string Type; // e.g., "Int", "Float", "Array<Int>", "BankAccount", "Void"
-    public string
-        Kind; // e.g., "Class", "Function", "Method", "Constructor", "Field", "Variable", "Constant", "Parameter"
-    public string Scope; // e.g., "Global", "BankAccount", "BankAccount.deposit", "main"
+    public string Type;
+    public string Kind;  // "Class", "Function", "Method", "Constructor", "Field", "Variable", "Constant", "Parameter"
+    public string Scope; // "Global", "FuncName", "ClassName.MethodName"
 
-    // Extra semantic metadata
     public bool IsConst;
     public List<string> ParamTypes = new List<string>();
 
@@ -36,39 +33,51 @@ public class SymbolTable
 {
     public List<Symbol> Symbols = new List<Symbol>();
 
+    public Symbol LookupInScope(string name, string scope)
+    {
+        foreach (Symbol s in Symbols)
+        {
+            if (s.Name == name && s.Scope == scope)
+                return s;
+        }
+        return null;
+    }
+
     public bool ExistsInScope(string name, string scope)
     {
-        // TODO (Rule 1): Check if a symbol with this name already exists in the exact given scope.
-        return false;
+        return LoopupInScope(name, scope) != null;
     }
 
     public void Add(Symbol symbol)
     {
-        // TODO: Add symbol to Symbols list.
+        Symbols.Add(symbol);
     }
 
     public Symbol Lookup(string name, IEnumerable<string> scopeStack)
     {
-        // TODO (Rules 2 & 9): Search from innermost scope outward (top of scopeStack -> Global).
+        Symbol res;
+        foreach (string scope in scopeStack)
+        {
+            res = LookupInScope(name, scope);
+            if (res != null)
+                return res;
+        }
         return null;
     }
 
     public Symbol LookupMember(string className, string memberName)
     {
-        // TODO (Rules 2 & 9): Look up a field or method declared inside className's scope.
-        return null;
+        return Loopup(memberName, className);
     }
 
     public Symbol LookupConstructor(string className)
     {
-        // TODO (Rules 2 & 8): Look up the "init" constructor symbol declared inside className's scope.
-        return null;
+        return LoopupMember("init", className);
     }
 
     public bool ClassExists(string className)
     {
-        // TODO (Rules 2 & 7): Check if a class with this name is declared in Global scope.
-        return false;
+        return ExistsInScope(className, "Global");
     }
 }
 
@@ -76,7 +85,6 @@ public class SemanticAnalyzer
 {
     public SymbolTable symbolTable = new SymbolTable();
 
-    // Scope & context tracking
     private Stack<string> scopeStack = new Stack<string>();
     private int blockCounter = 0;
     private string currentClass = null;
@@ -89,6 +97,21 @@ public class SemanticAnalyzer
     {
         // TODO: Reset symbolTable and context state, push "Global" scope,
         // run Pass 1 (CollectTopLevelDeclarations) then Pass 2 (AnalyzeTopDecls).
+        symbolTable.Symbols.Clear();
+        scopeStack.Clear();
+        scopeStack.Push("Global");
+        blockCounter = 0;
+        currentClass = null;
+        currentReturnType = null;
+        loopDepth = 0;
+
+        if (root == null)
+        {
+            AddError(0, "You can't run semantic analysis on null");
+            return;
+        }
+        CollectTopLevelDeclarations(root);
+        AnalyzeTopDecls(root);
     }
 
     // ============================================================
@@ -339,56 +362,146 @@ public class SemanticAnalyzer
 
     private void PushScope(string scopeName)
     {
-        // TODO: Push scopeName onto scopeStack.
+        scopeStack.Push(scopeName);
     }
 
     private void PopScope()
     {
-        // TODO: Pop top scope from scopeStack (keep "Global").
+        if (scopeStack.Count > 1)
+        {
+            scopeStack.Pop();
+        }
     }
 
     private string ExtractDatatype(Node datatypeNode)
     {
-        // TODO: Convert a Datatype or ArrayType node into its string representation
-        // (e.g. "Int", "Float", "Void", "BankAccount", "Array<Array<Int>>").
+        switch (datatypeNode.Name)
+        {
+        case "ArrayType":
+            return "Array<" + ExtractDatatype(dayatypeNode.Children[0]) + ">";
+        case "identifier":
+            Symbol datatypeSymbol = symbolTable.Lookup(datatypeNode.Lexeme, scopeStack);
+            if (datatypeSymbol == null || datatypeSymbol.Kind != "Class")
+            {
+                AddError(GetNodeLine(datatypeNode), "Undefined type " + datatypeNode.Lexeme);
+                return "Error";
+            }
+            return datatypeSymbol.Name;
+        case "Int":
+        case "Float":
+        case "String":
+        case "Bool":
+        case "Chat":
+        case "Void":
+            return datatypeNode.Name;
+        }
         return "Error";
     }
 
     private List<string> ExtractParamTypes(Node paramListNode)
     {
-        // TODO: Extract ordered list of parameter type strings from ParamList -> Params -> Param*.
-        return new List<string>();
+        List<string> paramTypes = new List<string>();
+        if (paramListNode.Children.Count == 0)
+            return paramTypes;
+
+        Node params = paramListNode.Children[0];
+        Node argm = params.Children[0];
+        Node paramTail = params.Children[1];
+
+        paramTypes.Push(ExtractDataType(param.Children[2]));
+        while (paramTail.Children.Count != 0)
+        {
+            param = paramTail.Children[1];
+            paramTail = paramTail.Children[2];
+            paramTypes.Push(ExtractDataType(param.Children[2]));
+        }
+
+        return paramTypes;
+    }
+
+    private List<string> ExtractArgTypes(Node argListNode)
+    {
+        List<string> argTypes = new List<string>();
+        if (argListNode.Children.Count == 0)
+            return argTypes;
+
+        Node args = argListNode.Children[0];
+        Node expression = args.Children[0];
+        Node argTail = args.Children[1];
+
+        argTypes.Push(ExtractDataType(EvalExpression(expression.Children[2])));
+        while (argTail.Children.Count != 0)
+        {
+            expression = argTail.Children[1];
+            argTail = argTail.Children[2];
+            argTypes.Push(ExtractDataType(EvalExpression(expression.Children[2])));
+        }
+
+        return argTypes;
     }
 
     private bool IsValidType(string typeName)
     {
-        // TODO (Rules 2 & 7): Check built-in types (Int, Float, String, Bool, Char, Void),
-        // recursive Array<T>, or declared class names via symbolTable.ClassExists.
-        return false;
+        if (Regex.IsMatch(typeName, @"^Array<.*>$"))
+        {
+            return isValidType(typeName[6.. ^ 1]);
+        }
+        if (symbolTable.ClassExists(typeName))
+        {
+            return true;
+        }
+        return ["Int", "Float", "String", "Bool", "Char", "Void"].Contains(typeName);
     }
 
     private bool AreTypesCompatible(string targetType, string sourceType)
     {
-        // TODO (Rule 3): Check exact match, Error suppression, Int -> Float widening (if allowed),
-        // and Null compatibility for reference types (classes, String, Array<T>).
+        if (targetType == sourceType)
+            return true;
+
+        if (sourceType == "Int" && targetType == "Float")
+            return true;
+
+        if (sourceType == "Null")
+        {
+            return targetType == "String" || Regex.IsMatch(targetType, @"^Array<.*>$") ||
+                   symbolTable.ClassExists(typeName);
+        }
+
         return false;
     }
 
     private void CheckCallArguments(string calleeName, List<string> expectedParamTypes, Node argListNode, int line)
     {
-        // TODO (Rule 8): Evaluate each Expression in ArgList and verify
-        // argument count and pairwise type compatibility against expectedParamTypes.
+        List<string> argTypes = ExtractParamTypes(argListNode);
+        if (argTypes.Count != expectedParamTypes)
+        {
+            AddError(line, "Argument count for " + calleeName + " doesn't match the expected parameter count.");
+        }
+
+        for (int i = 0; i < expectedParamTypes.Count; i++)
+        {
+            if (!AreTypesCompatible(expectedParamTypes[i], argTypes[i]))
+            {
+                AddError(line, "Argument number " + (i + 1) + " for " + calleeName + " with type " + argTypes[i] +
+                                   " doesn't match the expected type of " + expectedParamTypes[i] + ".");
+            }
+        }
     }
 
     private int GetNodeLine(Node node)
     {
-        // TODO: Return node.Line if > 0, otherwise walk down to first terminal child with Line > 0.
-        return 0;
+        if (node.Line > 0)
+            return node.Line;
+
+        if (node.Children.Count == 0)
+            return 0;
+
+        return GetNodeLine(node.Children[0]);
     }
 
     private void AddError(int line, string message)
     {
-        // TODO: Append formatted semantic error to Errors.Error_List.
+        Errors.Error_List.Push("Line " + line + ": " + message);
     }
 }
 }
