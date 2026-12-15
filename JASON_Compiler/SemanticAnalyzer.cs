@@ -42,10 +42,6 @@ namespace Rynix_Compiler {
             return null;
         }
 
-        public bool ExistsInScope(string name, string scope) {
-            return LookupInScope(name, scope) != null;
-        }
-
         public void Add(Symbol symbol) {
             Symbols.Add(symbol);
         }
@@ -58,14 +54,6 @@ namespace Rynix_Compiler {
                     return res;
             }
             return null;
-        }
-
-        public Symbol LookupMember(string className, string memberName) {
-            return LookupInScope(memberName, className);
-        }
-
-        public Symbol LookupConstructor(string className) {
-            return LookupMember(className, "init");
         }
 
         public bool ClassExists(string className) {
@@ -86,8 +74,6 @@ namespace Rynix_Compiler {
         public string CurrentScope => scopeStack.Count > 0 ? scopeStack.Peek() : "[[Global]]";
 
         public void StartSemanticAnalysis(Node root) {
-            // TODO: Reset symbolTable and context state, push "Global" scope,
-            // run Pass 1 (CollectTopLevelDeclarations) then Pass 2 (AnalyzeTopDecls).
             symbolTable.Symbols.Clear();
             scopeStack.Clear();
             scopeStack.Push("[[Global]]");
@@ -104,21 +90,12 @@ namespace Rynix_Compiler {
             AnalyzeTopDecls(root.Children[0]);
         }
 
-        // ============================================================
-        // PASS 1: Collect top-level classes, functions, and class members
-        // (Enables forward references between classes, functions, and methods)
-        // ============================================================
-
         private void CollectTopLevelDeclarations(Node topDeclsNode) {
-            // TODO (Rules 1 & 7):
-            // 1. Register all ClassDecl names in Global scope (flag duplicate classes).
-            // 2. Register all callable signatures (class methods, constructors, top-level functions).
-            // 3. Register class fields and top-level variables/constants.
             if (topDeclsNode == null) return;
 
             HashSet<Node> validClasses = new HashSet<Node>();
 
-            // Sub-pass 1: Register all class names
+            // Register classes
             foreach (Node topDecl in topDeclsNode.Children) {
                 if (topDecl == null || topDecl.Children.Count == 0 || topDecl.Children[0] == null) continue;
 
@@ -127,7 +104,7 @@ namespace Rynix_Compiler {
                     if (declNode.Children.Count < 4 || declNode.Children[1] == null) continue;
                     string className = declNode.Children[1].Lexeme;
                     if (string.IsNullOrEmpty(className)) continue;
-                    if (symbolTable.ExistsInScope(className, "[[Global]]")) {
+                    if (symbolTable.LookupInScope(className, "[[Global]]") != null) {
                         AddError(GetNodeLine(declNode), "A duplicate declaration of " + className);
                         continue;
                     }
@@ -137,7 +114,7 @@ namespace Rynix_Compiler {
                 }
             }
 
-            // Sub-pass 2: Register all class methods/constructors and top-level functions
+            // Register class methods and top functions
             foreach (Node topDecl in topDeclsNode.Children) {
                 if (topDecl == null || topDecl.Children.Count == 0 || topDecl.Children[0] == null) continue;
 
@@ -153,7 +130,7 @@ namespace Rynix_Compiler {
                 }
             }
 
-            // Sub-pass 3: Register class fields and top-level variables/constants
+            // Register class fields and top variables
             foreach (Node topDecl in topDeclsNode.Children) {
                 if (topDecl == null || topDecl.Children.Count == 0 || topDecl.Children[0] == null) continue;
 
@@ -168,7 +145,7 @@ namespace Rynix_Compiler {
                                 declNode.Children[2] == null || declNode.Children[3] == null) break;
                             string varName = declNode.Children[1].Lexeme;
                             bool hasError = false;
-                            if (symbolTable.ExistsInScope(varName, "[[Global]]")) {
+                            if (symbolTable.LookupInScope(varName, "[[Global]]") != null) {
                                 AddError(GetNodeLine(declNode), "A duplicate declaration of " + varName);
                                 hasError = true;
                             }
@@ -222,7 +199,7 @@ namespace Rynix_Compiler {
                                 declNode.Children[2] == null) break;
                             string constName = declNode.Children[1].Lexeme;
                             bool hasError = false;
-                            if (symbolTable.ExistsInScope(constName, "[[Global]]")) {
+                            if (symbolTable.LookupInScope(constName, "[[Global]]") != null) {
                                 AddError(GetNodeLine(declNode), "A duplicate declaration of " + constName);
                                 hasError = true;
                             }
@@ -288,7 +265,7 @@ namespace Rynix_Compiler {
                             if (declNode.Children.Count < 3) break;
                             bool hasError = false;
 
-                            if (symbolTable.ExistsInScope("init", className)) {
+                            if (symbolTable.LookupInScope("init", className) != null) {
                                 AddError(GetNodeLine(declNode.Children[1]), "Classes can't have more that one constructor");
                                 hasError = true;
                             }
@@ -330,7 +307,7 @@ namespace Rynix_Compiler {
                                 declNode.Children[2] == null || declNode.Children[3] == null) break;
                             string varName = declNode.Children[1].Lexeme;
                             bool hasError = false;
-                            if (symbolTable.ExistsInScope(varName, className)) {
+                            if (symbolTable.LookupInScope(varName, className) != null) {
                                 AddError(GetNodeLine(declNode), "A duplicate declaration of member " + varName + " in class " + className);
                                 hasError = true;
                             }
@@ -384,7 +361,7 @@ namespace Rynix_Compiler {
                                 declNode.Children[2] == null) break;
                             string constName = declNode.Children[1].Lexeme;
                             bool hasError = false;
-                            if (symbolTable.ExistsInScope(constName, className)) {
+                            if (symbolTable.LookupInScope(constName, className) != null) {
                                 AddError(GetNodeLine(declNode), "A duplicate declaration of " + constName);
                                 hasError = true;
                             }
@@ -435,16 +412,13 @@ namespace Rynix_Compiler {
         }
 
         private void CollectFunctionSignature(Node funcDeclNode, string scope, string kind) {
-            // TODO (Rules 1 & 7):
-            // Extract function name, parameter types (ExtractParamTypes), and return type (ExtractDatatype).
-            // Validate parameter/return types exist (IsValidType) and check for duplicate declarations.
             if (funcDeclNode == null || funcDeclNode.Children.Count < 7 || funcDeclNode.Children[1] == null)
                 return;
 
             string funcName = funcDeclNode.Children[1].Lexeme;
             bool hasError = false;
 
-            if (symbolTable.ExistsInScope(funcName, scope)) {
+            if (symbolTable.LookupInScope(funcName, scope) != null) {
                 AddError(GetNodeLine(funcDeclNode.Children[1]), "A duplicate declaration of " + funcName);
                 hasError = true;
             }
@@ -467,10 +441,6 @@ namespace Rynix_Compiler {
                 symbolTable.Add(funcSymbol);
             }
         }
-
-        // ============================================================
-        // PASS 2: Declarations
-        // ============================================================
 
         private void AnalyzeTopDecls(Node topDeclsNode) {
             if (topDeclsNode == null) return;
@@ -495,9 +465,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeClassDecl(Node classDeclNode) {
-            // TODO (Rule 9):
-            // Set currentClass, push class scope, analyze each ClassMember
-            // (fields initializers, constructors, methods), then pop scope and reset currentClass.
             if (classDeclNode == null || classDeclNode.Children.Count < 4 ||
                 classDeclNode.Children[1] == null || classDeclNode.Children[3] == null)
                 return;
@@ -530,9 +497,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeConstructorDecl(Node ctorNode) {
-            // TODO (Rules 1, 7, 9):
-            // Push constructor scope (e.g. "<ClassName>.init"), register parameters (flag duplicates),
-            // set currentReturnType = "Void", analyze Block, then pop scope.
             if (ctorNode == null || ctorNode.Children.Count < 5)
                 return;
 
@@ -546,7 +510,7 @@ namespace Rynix_Compiler {
                     bool hasError = false;
 
                     string paramName = _param.Children[0].Lexeme;
-                    if (symbolTable.ExistsInScope(paramName, currentClass + ".init")) {
+                    if (symbolTable.LookupInScope(paramName, currentClass + ".init") != null) {
                         AddError(GetNodeLine(_param), "The constructor has duplicate parameters with name " + paramName);
                         hasError = true;
                     }
@@ -571,9 +535,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeFuncDecl(Node funcDeclNode) {
-            // TODO (Rules 1, 7, 9):
-            // Push function/method scope, register parameters (flag duplicates, validate types),
-            // set currentReturnType, analyze Block, then pop scope.
             if (funcDeclNode == null || funcDeclNode.Children.Count < 8 || funcDeclNode.Children[1] == null)
                 return;
 
@@ -592,7 +553,7 @@ namespace Rynix_Compiler {
                     bool paramHasError = false;
 
                     string paramName = _param.Children[0].Lexeme;
-                    if (symbolTable.ExistsInScope(paramName, funcScope)) {
+                    if (symbolTable.LookupInScope(paramName, funcScope) != null) {
                         AddError(GetNodeLine(_param), "The function " + funcName + " has duplicate parameters with name " + paramName);
                         paramHasError = true;
                     }
@@ -626,19 +587,13 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeVarDecl(Node varDeclNode, bool isClassField = false) {
-            // TODO (Rules 1, 3, 4, 9):
-            // Grammar: var identifier TypeSpec InitClause
-            // - Check for duplicate declaration in CurrentScope (unless already collected as a class field).
-            // - Extract explicit type (if TypeSpec has Datatype) and/or infer type from InitClause expression.
-            // - Validate explicit type exists; if both type and initializer exist, check AreTypesCompatible.
-            // - Add Symbol to symbolTable.
             if (varDeclNode == null || varDeclNode.Children.Count < 4 || varDeclNode.Children[1] == null ||
                 varDeclNode.Children[2] == null || varDeclNode.Children[3] == null)
                 return;
 
             string varName = varDeclNode.Children[1].Lexeme;
             bool hasError = false;
-            if (!isClassField && symbolTable.ExistsInScope(varName, scopeStack.Peek())) {
+            if (!isClassField && symbolTable.LookupInScope(varName, scopeStack.Peek()) != null) {
                 AddError(GetNodeLine(varDeclNode), "Duplicate declaration of " + varName);
                 hasError = true;
             }
@@ -688,16 +643,13 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeConstDecl(Node constDeclNode, bool isClassField = false) {
-            // TODO (Rules 1, 3, 4, 9):
-            // Grammar: val identifier TypeSpec = Expression
-            // - Same as AnalyzeVarDecl, but initializer is required and IsConst = true.
             if (constDeclNode == null || constDeclNode.Children.Count < 5 || constDeclNode.Children[1] == null ||
                 constDeclNode.Children[2] == null)
                 return;
 
             string constName = constDeclNode.Children[1].Lexeme;
             bool hasError = false;
-            if (!isClassField && symbolTable.ExistsInScope(constName, scopeStack.Peek())) {
+            if (!isClassField && symbolTable.LookupInScope(constName, scopeStack.Peek()) != null) {
                 AddError(GetNodeLine(constDeclNode), "Duplicate declaration of " + constName);
                 hasError = true;
             }
@@ -739,22 +691,21 @@ namespace Rynix_Compiler {
             }
         }
 
-        // ============================================================
-        // PASS 2: Statements
-        // ============================================================
-
         private void AnalyzeBlock(Node blockNode, bool createNewScope = true) {
 
             if (blockNode == null || blockNode.Children.Count < 2)
                 return;
 
             if (createNewScope)
-                PushScope(CurrentScope + "#block" + (++blockCounter));
+                scopeStack.Push(CurrentScope + "#block" + (++blockCounter));
 
             AnalyzeStatements(blockNode.Children[1]);
 
-            if (createNewScope)
-                PopScope();
+            if (createNewScope) {
+                if (scopeStack.Count > 1) {
+                    scopeStack.Pop();
+                }
+            }
         }
 
         private void AnalyzeStatements(Node statementsNode) {
@@ -766,9 +717,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeStatement(Node stmtNode) {
-            // TODO: Dispatch based on child node Name:
-            // VarDecl, ConstDecl, AssignmentStmt, IfStmt, WhileStmt, ForStmt,
-            // ReturnStmt, BreakStmt, ContinueStmt, PrintStmt, ExprStmt.
             if (stmtNode == null)
                 return;
 
@@ -812,11 +760,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeAssignmentStmt(Node assignNode) {
-            // TODO (Rules 2, 3, 4, 5):
-            // Grammar: LValue = Expression
-            // - Resolve LValue type & mutability (EvalLValue).
-            // - Reject assignment to a 'val' constant.
-            // - Evaluate RHS Expression type and check AreTypesCompatible(lhsType, rhsType).
             if (assignNode == null || assignNode.Children.Count < 3)
                 return;
 
@@ -835,10 +778,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeIfStmt(Node ifNode) {
-            // TODO (Rules 6, 9):
-            // Grammar: if Expression Block ElseClause
-            // - Evaluate condition Expression; report error if not "Bool".
-            // - Analyze then-Block and ElseClause (else Block | else IfStmt).
             if (ifNode == null || ifNode.Children.Count < 4)
                 return;
 
@@ -862,10 +801,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeWhileStmt(Node whileNode) {
-            // TODO (Rules 6, 9):
-            // Grammar: while Expression Block
-            // - Evaluate condition Expression; report error if not "Bool".
-            // - Increment loopDepth, analyze Block, decrement loopDepth.
             if (whileNode == null || whileNode.Children.Count < 3)
                 return;
 
@@ -883,13 +818,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeForStmt(Node forNode) {
-            // TODO (Rules 1, 4, 6, 9):
-            // Grammar: for identifier in ForIterable Block
-            // - Check ForIterable:
-            //   * Range (Expression .. Expression): both bounds must be "Int"; loop var type is "Int".
-            //   * Collection (Expression): must be "Array<T>"; loop var type is "T".
-            // - Push a loop scope, declare loop variable, increment loopDepth, analyze Block,
-            //   decrement loopDepth, pop loop scope.
             if (forNode == null || forNode.Children.Count < 5)
                 return;
 
@@ -925,16 +853,14 @@ namespace Rynix_Compiler {
             }
 
             string loopScope = CurrentScope + "#for" + (++blockCounter);
-            PushScope(loopScope);
+            scopeStack.Push(loopScope);
 
             string variableName = identifier == null ? null : identifier.Lexeme;
             if (!string.IsNullOrEmpty(variableName)) {
-                if (symbolTable.ExistsInScope(variableName, CurrentScope))
+                if (symbolTable.LookupInScope(variableName, CurrentScope) != null)
                     AddError(GetNodeLine(identifier), "Duplicate loop variable declaration '" +
                         variableName + "' in this scope.");
                 else
-                    // Keep the name in scope even after an iterable type error, preventing
-                    // a misleading second "undeclared identifier" error inside the loop.
                     symbolTable.Add(new Symbol(variableName, variableType, "Variable", CurrentScope, false));
             }
 
@@ -943,16 +869,13 @@ namespace Rynix_Compiler {
                 AnalyzeBlock(body, createNewScope: false);
             } finally {
                 loopDepth--;
-                PopScope();
+                if (scopeStack.Count > 1) {
+                    scopeStack.Pop();
+                }
             }
         }
 
         private void AnalyzeReturnStmt(Node returnNode) {
-            // TODO (Rule 7):
-            // Grammar: return ReturnExpr
-            // - Ensure return is inside a function/method/constructor.
-            // - If ReturnExpr has no Expression: currentReturnType must be "Void".
-            // - If ReturnExpr has an Expression: evaluate type and check AreTypesCompatible(currentReturnType, exprType).
             if (returnNode == null || returnNode.Children.Count < 2)
                 return;
 
@@ -984,7 +907,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeBreakOrContinue(Node stmtNode) {
-            // TODO: Report semantic error if loopDepth == 0.
             if (stmtNode == null)
                 return;
 
@@ -996,10 +918,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzePrintStmt(Node printNode) {
-            // TODO (Rule 5):
-            // Grammar: print ( Expression )
-            // - Evaluate Expression (ensuring all referenced identifiers are declared)
-            //   and reject printing a "Void" expression.
             if (printNode == null || printNode.Children.Count < 3)
                 return;
 
@@ -1011,7 +929,6 @@ namespace Rynix_Compiler {
         }
 
         private void AnalyzeExprStmt(Node exprStmtNode) {
-            // TODO: Call EvalExpression on the child Expression.
             if (exprStmtNode == null || exprStmtNode.Children.Count == 0)
                 return;
 
@@ -1021,17 +938,7 @@ namespace Rynix_Compiler {
 
         }
 
-        // ============================================================
-        // PASS 2: Expressions (Synthesized Type Evaluation)
-        // Return resolved type string (e.g., "Int", "Bool", "BankAccount", "Array<Int>", or "Error")
-        // ============================================================
-
         private string EvalLValue(Node lValueNode, out bool isConstTarget) {
-            // TODO (Rules 2, 3, 4, 9):
-            // Grammar: identifier ( . identifier | [ Expression ] )*
-            // - Look up base identifier in scopeStack (flag if undeclared; set isConstTarget if val).
-            // - For each '.field', resolve member on current class type (and clear isConstTarget unless field is val).
-            // - For each '[expr]', verify current type is Array<T> and index expr is "Int", yielding T.
             isConstTarget = false;
             if (lValueNode == null || lValueNode.Children.Count == 0)
                 return "Error";
@@ -1075,7 +982,7 @@ namespace Rynix_Compiler {
                         return "Error";
                     }
 
-                    Symbol member = symbolTable.LookupMember(currentType, memberName);
+                    Symbol member = symbolTable.LookupInScope(memberName, currentType);
                     if (member == null) {
                         AddError(GetNodeLine(memberIdentifier), "Class '" + currentType +
                             "' has no member named '" + memberName + "'.");
@@ -1108,8 +1015,8 @@ namespace Rynix_Compiler {
                     }
 
                     currentType = currentType.Substring(6, currentType.Length - 7);
-                    isConstTarget = false; // An array element can be changed even if the array reference is val.
-                    i += 3; // [, Expression, ]
+                    isConstTarget = false;
+                    i += 3;
                 } else {
                     i++;
                 }
@@ -1119,35 +1026,23 @@ namespace Rynix_Compiler {
         }
 
         private string EvalExpression(Node exprNode) {
-            // TODO: Grammar: Expression -> RelExpr
             if (exprNode == null || exprNode.Children.Count == 0)
                 return "Error";
             return EvalRelExpr(exprNode.Children[0]);
         }
 
         private string EvalRelExpr(Node relNode) {
-            // TODO (Rules 4, 6):
-            // Grammar: AddExpr ( RelOp AddExpr )*
-            // - If no RelOp, return AddExpr's type.
-            // - For <, >, <=, >=: both sides must be numeric ("Int" or "Float") -> returns "Bool".
-            // - For ==, !=: both sides must be type-compatible (or compared with "Null") -> returns "Bool".
-            // Grammar:
-            // RelExpr -> AddExpr (RelOp AddExpr)*
-
             if (relNode == null || relNode.Children.Count == 0)
                 return "Error";
 
-            // Evaluate the first AddExpr.
             string leftType = EvalAddExpr(relNode.Children[0]);
             if (relNode.Children.Count == 1)
                 return leftType;
 
-            // Check every relational operator and its two operands left-to-right.
             for (int i = 1; i + 1 < relNode.Children.Count; i += 2) {
                 Node operatorNode = relNode.Children[i];
                 string rightType = EvalAddExpr(relNode.Children[i + 1]);
 
-                // Avoid generating additional errors if an operand is already invalid.
                 if (leftType == "Error" || rightType == "Error") {
                     leftType = "Error";
                     continue;
@@ -1157,7 +1052,6 @@ namespace Rynix_Compiler {
                     ? ""
                     : operatorNode.Children.FirstOrDefault()?.Name;
 
-                // <, >, <=, >= require numeric operands.
                 bool numericComparison =
                     op == "LessThanOp" ||
                     op == "GreaterThanOp" ||
@@ -1180,9 +1074,7 @@ namespace Rynix_Compiler {
                         leftType = "Error";
                         continue;
                     }
-                }
-                // == and != require compatible operand types.
-                else if (op == "EqualOp" || op == "NotEqualOp") {
+                } else if (op == "EqualOp" || op == "NotEqualOp") {
                     if (!AreTypesCompatible(leftType, rightType) &&
                         !AreTypesCompatible(rightType, leftType)) {
                         AddError(GetNodeLine(operatorNode),
@@ -1202,11 +1094,6 @@ namespace Rynix_Compiler {
         }
 
         private string EvalAddExpr(Node addNode) {
-            // TODO (Rule 4):
-            // Grammar: MultExpr ( AddOp MultExpr )*
-            // - '+' supports numeric (Int/Float) and optionally String concatenation.
-            // - '-' supports numeric (Int/Float).
-            // - Int op Float widens to "Float".
             if (addNode == null || addNode.Children.Count == 0)
                 return "Error";
 
@@ -1238,10 +1125,6 @@ namespace Rynix_Compiler {
         }
 
         private string EvalMultExpr(Node multNode) {
-            // TODO (Rule 4):
-            // Grammar: Factor ( MultOp Factor )*
-            // - '*', '/' support numeric (Int/Float).
-            // - '%' supports "Int".
             if (multNode == null || multNode.Children.Count == 0)
                 return "Error";
 
@@ -1281,12 +1164,6 @@ namespace Rynix_Compiler {
         }
 
         private string EvalFactor(Node factorNode) {
-            // TODO (Rules 2, 4, 5, 8):
-            // Grammar: Primary | new identifier ( ArgList ) | input ( ) | [ ArgList ]
-            // - new ClassName(args): verify class exists, check constructor args, return ClassName.
-            // - input(): return "String" (or special input type if supporting numeric input).
-            // - [ArgList]: evaluate all elements, verify uniform element type T, return "Array<T>".
-            // - Primary: delegate to EvalPrimary.
             if (factorNode == null || factorNode.Children.Count == 0)
                 return "Error";
 
@@ -1302,7 +1179,7 @@ namespace Rynix_Compiler {
                     return "Error";
                 }
 
-                Symbol constructor = symbolTable.LookupConstructor(className);
+                Symbol constructor = symbolTable.LookupInScope("init", className);
                 if (constructor != null)
                     CheckCallArguments("constructor '" + className + "'", constructor.ParamTypes, argList,
                         GetNodeLine(classIdentifier));
@@ -1362,13 +1239,6 @@ namespace Rynix_Compiler {
         }
 
         private string EvalPrimary(Node primaryNode) {
-            // TODO (Rules 2, 4, 8, 9):
-            // Grammar: Primary -> Atom PostfixList
-            // Postfix -> . identifier | ( ArgList ) | [ Expression ]
-            // - Handle direct function call: Identifier followed by ( ArgList ).
-            // - Handle method call: obj.method( ArgList ).
-            // - Handle field access: obj.field.
-            // - Handle array indexing: arr[expr].
             if (primaryNode == null || primaryNode.Children.Count == 0)
                 return "Error";
 
@@ -1385,7 +1255,6 @@ namespace Rynix_Compiler {
             string currentType;
             int postfixIndex = 0;
 
-            // An identifier followed immediately by (...) is a direct function/method call.
             if (atomToken.Name == "Identifier" && postfixes.Count > 0 &&
                 postfixes[0].Children.Count > 0 &&
                 postfixes[0].Children[0] != null &&
@@ -1431,7 +1300,7 @@ namespace Rynix_Compiler {
                         return "Error";
                     }
 
-                    Symbol member = symbolTable.LookupMember(currentType, memberName);
+                    Symbol member = symbolTable.LookupInScope(memberName, currentType);
                     if (member == null) {
                         AddError(GetNodeLine(memberIdentifier), "Class '" + currentType +
                             "' has no member named '" + memberName + "'.");
@@ -1495,9 +1364,6 @@ namespace Rynix_Compiler {
         }
 
         private string EvalAtom(Node atomNode) {
-            // TODO (Rules 2, 4, 9):
-            // Grammar: identifier | IntConstant | FloatConstant | StringConstant
-            //        | CharConstant | true | false | null | ( Expression )
             if (atomNode == null || atomNode.Children.Count == 0)
                 return "Error";
 
@@ -1540,20 +1406,6 @@ namespace Rynix_Compiler {
             }
 
 
-        }
-
-        // ============================================================
-        // Helpers
-        // ============================================================
-
-        private void PushScope(string scopeName) {
-            scopeStack.Push(scopeName);
-        }
-
-        private void PopScope() {
-            if (scopeStack.Count > 1) {
-                scopeStack.Pop();
-            }
         }
 
         private string ExtractDatatype(Node datatypeNode, bool allowVoid = false) {
@@ -1611,28 +1463,6 @@ namespace Rynix_Compiler {
             return paramTypes;
         }
 
-        private List<string> ExtractArgTypes(Node argListNode) {
-            List<string> argTypes = new List<string>();
-            if (argListNode == null || argListNode.Children.Count == 0)
-                return argTypes;
-
-            for (int i = 0; i < argListNode.Children.Count; i += 2) {
-                argTypes.Add(EvalExpression(argListNode.Children[i]));
-            }
-
-            return argTypes;
-        }
-
-        private bool IsValidType(string typeName) {
-            if (Regex.IsMatch(typeName, @"^Array<.*>$")) {
-                return IsValidType(typeName.Substring(6, typeName.Length - 7));
-            }
-            if (symbolTable.ClassExists(typeName)) {
-                return true;
-            }
-            return new[] { "Int", "Float", "String", "Bool", "Char", "Void" }.Contains(typeName);
-        }
-
         private bool AreTypesCompatible(string targetType, string sourceType) {
             if (targetType == null || sourceType == null)
                 return false;
@@ -1668,7 +1498,14 @@ namespace Rynix_Compiler {
         }
 
         private void CheckCallArguments(string calleeName, List<string> expectedParamTypes, Node argListNode, int line) {
-            List<string> argTypes = ExtractArgTypes(argListNode);
+            List<string> argTypes = new List<string>();
+            if (argListNode != null && argListNode.Children.Count != 0) {
+                for (int i = 0; i < argListNode.Children.Count; i += 2) {
+                    argTypes.Add(EvalExpression(argListNode.Children[i]));
+                }
+            }
+
+
             if (argTypes.Count != expectedParamTypes.Count) {
                 AddError(line, "The number of arguments for " + calleeName + " doesn't match the required number of parameters (" + expectedParamTypes.Count + ").");
             }

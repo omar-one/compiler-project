@@ -97,3 +97,4 @@ E:\fcis\files\semester 5\compilar theory\compilar theory material\Compilers_25 S
 d:\Programming\compiler-project\JASON_Compiler\obj\TestOut\JASON_Compiler.exe.config
 d:\Programming\compiler-project\JASON_Compiler\obj\TestOut\JASON_Compiler.exe
 d:\Programming\compiler-project\JASON_Compiler\obj\TestOut\JASON_Compiler.pdb
+D:\Programming\compiler-project\JASON_Compiler\obj\Debug\JASON_Compiler.exe.config
